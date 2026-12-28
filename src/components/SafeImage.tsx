@@ -42,7 +42,6 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
     />
