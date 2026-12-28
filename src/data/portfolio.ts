@@ -42,7 +42,7 @@ export interface ExperienceItem {
 
 export interface CertificateItem {
   id: string;
-  kind: 'TRAINING' | 'INTERNSHIP' | 'CERTIFIED';
+  kind: 'TRAINING' | 'INTERNSHIP' | 'SIMULATION' | 'CERTIFIED';
   title: string;
   issuer: string;
   description: string;
@@ -57,11 +57,11 @@ export const PROFILE = {
   handle: '@premanand-dalvi',
   initials: 'PD',
   location: 'Pune, IN',
-  fullLocation: 'Pune, Maharashtra',
+  fullLocation: 'Wakad, Pune, Maharashtra',
   tagline: 'Cloud • DevOps • AWS • MERN',
   email: 'premananddalvi11@gmail.com',
   phone: '+91 89044 88103',
-  linkedinUrl: 'https://linkedin.com/in/premanand-dalvi',
+  linkedinUrl: 'https://www.linkedin.com/in/premanand-dalvi-4ab3a2357',
   githubUrl: 'https://github.com/premanand-dalvi',
   portraitUrl:
     'https://lh3.googleusercontent.com/aida/ALJJyrB2UAwpGWY_-Uk64xmCCVbAvvx-gV7r-9Q18Lmr0EjfiZ4_-plo004D2lt65PctdbhD_N978EWew-zHgJjxX22-hlPEEiYz4l6guWt6uuPGbisyQv20bghIkhGa71sCpwXOPvKN39xMy3GTjel4xevedStSmZ8xM2-qeQ2scfM-0YSroh6z88_ttqUfJUz-lsHH4iknDXNZ1x00kEu7A5aVke-rVXawBzlq1qkCjdglzFUXQF305dgRYw',
@@ -401,15 +401,15 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'hisan',
     period: 'Jun 2026 – Dec 2026',
-    role: 'Cloud Support Intern',
-    organization: 'Hisan Labs',
+    role: 'Cloud Engineer / Support Intern',
+    organization: 'Hisan Labs Pvt Ltd',
     summary:
-      'Handled cloud support, incident triage, and infrastructure troubleshooting during a 6-month internship.',
+      'Handled cloud support, operations monitoring, incident triage, and infrastructure troubleshooting in Pune.',
     accent: 'orange',
     highlights: [
       'Triaged live cloud infrastructure incidents and escalated root-cause findings cleanly.',
-      'Monitored resource health, logs, and service availability across AWS workloads.',
-      'Supported day-to-day Linux, networking, and deployment troubleshooting workflows.',
+      'Monitored resource health, Datadog dashboards, logs, and service availability across AWS workloads.',
+      'Supported day-to-day Linux, networking, Kubernetes YAML, and deployment troubleshooting.',
     ],
   },
   {
@@ -442,42 +442,75 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'bca',
-    period: 'BCA 2026 • 8.58 CGPA',
+    period: 'Sep 2023 – May 2026 • 8.58 CGPA',
     role: 'Bachelor of Computer Applications',
-    organization: 'VSM College, Nipani',
+    organization: 'Rani Channamma University (RCUB)',
     summary:
-      'Rani Channamma University, Belagavi. Languages: English, Hindi, Marathi.',
+      'VSM College, Nipani. Languages: Hindi, English, Marathi. MS-CIT & DTP certified.',
     accent: 'gold',
     highlights: [
-      'Graduated with 8.58 CGPA in Bachelor of Computer Applications (2026).',
-      'Strong foundation in computer networking, operating systems, DBMS, and web engineering.',
-      'Fluent in English, Hindi, and Marathi.',
+      'BCA in Computer Science with 8.58 CGPA (Sep 2023 – May 2026).',
+      'Core foundations in computer networking, Linux OS, DBMS, and web engineering.',
+      'MS-CIT & DTP certified (Maharashtra State Board). Languages: Hindi, English, Marathi.',
     ],
   },
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
   {
+    id: 'cert-aws-apac',
+    kind: 'SIMULATION',
+    title: 'AWS APAC — Solutions Architecture',
+    issuer: 'Amazon Web Services (Forage)',
+    description:
+      'Designed scalable, cost-aware AWS hosting architectures and elastic cloud infrastructure solutions.',
+    period: 'Verified on LinkedIn',
+    icon: 'verified_user',
+    accent: 'orange',
+  },
+  {
+    id: 'cert-datacom',
+    kind: 'SIMULATION',
+    title: 'Introduction to Cloud',
+    issuer: 'Datacom (Forage)',
+    description:
+      'Hands-on cloud fundamentals covering deployment workflows, architecture review, and cloud operations.',
+    period: 'Verified on LinkedIn',
+    icon: 'award',
+    accent: 'gold',
+  },
+  {
+    id: 'cert-deloitte',
+    kind: 'SIMULATION',
+    title: 'Data Analytics Job Simulation',
+    issuer: 'Deloitte Australia (Forage)',
+    description:
+      'Analyzed operational datasets, surfaced key business insights, and presented structured technical findings.',
+    period: 'Verified on LinkedIn',
+    icon: 'military_tech',
+    accent: 'orange',
+  },
+  {
     id: 'cert-cloudblitz',
     kind: 'TRAINING',
     title: 'Cloud & DevOps Engineering',
     issuer: 'CloudBlitz, Wakad, Pune',
     description:
-      'AWS, Linux, Docker, Kubernetes, Terraform, Jenkins & CI/CD debugging.',
+      'AWS, Linux, Docker, Kubernetes YAML, Helm Charts, Terraform, Jenkins & CI/CD debugging.',
     period: 'Jun 2026 – Dec 2026',
     icon: 'award',
-    accent: 'orange',
+    accent: 'gold',
   },
   {
     id: 'cert-hisan',
     kind: 'INTERNSHIP',
     title: 'Cloud Support Engineer',
-    issuer: 'Hisan Labs',
+    issuer: 'Hisan Labs Pvt Ltd',
     description:
-      '6-month verified internship in cloud operations, monitoring, and incident triage.',
+      '6-month verified internship in cloud operations, Datadog monitoring, and incident triage.',
     period: 'Jun 2026 – Dec 2026',
     icon: 'verified_user',
-    accent: 'gold',
+    accent: 'orange',
   },
   {
     id: 'cert-ligand',
@@ -488,17 +521,6 @@ export const CERTIFICATES: CertificateItem[] = [
       'Certified full-stack engineering internship building CodeFusionX with Socket.io.',
     period: 'Feb 2026 – Apr 2026',
     icon: 'code_blocks',
-    accent: 'orange',
-  },
-  {
-    id: 'cert-mscit',
-    kind: 'CERTIFIED',
-    title: 'MS-CIT & DTP Certified',
-    issuer: 'Maharashtra State Board',
-    description:
-      'Official IT literacy (MS-CIT) and Desktop Publishing (DTP) certifications.',
-    period: 'Verified Credential',
-    icon: 'military_tech',
     accent: 'gold',
   },
 ];

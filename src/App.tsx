@@ -639,7 +639,7 @@ export default function App() {
                 Certificates &amp; LinkedIn Profile
               </h2>
               <p className="text-sm sm:text-base text-ink-muted mt-1">
-                Official certifications, internship completions, and training credentials.
+                AWS, Datacom &amp; Deloitte job simulations, internships, and hands-on training credentials.
               </p>
             </div>
 
@@ -655,7 +655,7 @@ export default function App() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             {CERTIFICATES.map((cert) => (
               <FrostGlassCard
                 key={cert.id}
