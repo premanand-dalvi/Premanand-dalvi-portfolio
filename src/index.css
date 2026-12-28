@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-canvas-warm: #FFFDF7;
+  --color-surface-gold: #FFFBEB;
+  --color-surface-orange: #FFF7ED;
+  --color-ink: #18181B;
+  --color-ink-muted: #475569;
+  --color-gold-bright: #FBBF24;
+  --color-gold-deep: #92400E;
+  --color-orange-bright: #F97316;
+  --color-orange-deep: #9A3412;
+  --color-border-warm: #FDE68A;
+
+  --font-headline: "Sora", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@property --shine-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* 1. CTA Gold-Orange Gradient Sweep */
+@keyframes goldShine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. Freezing Frost Shimmer Particles */
+@keyframes frostFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.8); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { transform: translate3d(28px, 105vh, 0) rotate(220deg) scale(1.1); opacity: 0; }
+}
+
+/* 3. Glossy Specular Sheen Sweep */
+@keyframes glossSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  20% { opacity: 0.72; }
+  60% { opacity: 0.35; }
+  100% { transform: translateX(250%) skewX(-22deg); opacity: 0; }
+}
+
+/* 4. Ambient Golden Orb Float */
+@keyframes orbFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(42px, -32px, 0) scale(1.12); }
+}
+
+/* 5. Ambient Orange Orb Float */
+@keyframes orbFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-38px, 34px, 0) scale(1.09); }
+}
+
+/* 6. Diagonal Aurora Light Beam Drift */
+@keyframes auroraDrift {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) rotate(-14deg) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(6%, 5%, 0) rotate(-10deg) scale(1.08); opacity: 0.82; }
+}
+
+/* 7. Diamond Sparkle Twinkle */
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+}
+
+/* 8. Rotating Conic Shimmer Border */
+@keyframes spinConic {
+  0% { --shine-angle: 0deg; }
+  100% { --shine-angle: 360deg; }
+}
+
+/* 9. Subtle Orbit Ring Spin */
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 10. Hero Portrait Levitation */
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+/* 11. Golden-Orange Halo Pulse */
+@keyframes haloPulse {
+  0%, 100% { box-shadow: 0 20px 50px -10px rgba(245, 158, 11, 0.48), 0 0 0 0 rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 28px 65px -8px rgba(249, 115, 22, 0.58), 0 0 0 10px rgba(251, 191, 36, 0); }
+}
+
+/* 12. Live Status Radar Ping */
+@keyframes statusPing {
+  0% { transform: scale(1); opacity: 0.85; }
+  75%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* 13. Metallic Golden-Orange Text Shimmer */
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 14. Smooth Staggered Entrance */
+@keyframes fadeSlideUp {
+  from { opacity: 0.01; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 15. Subtle Icon Levitate */
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+/* 16. Role Ticker Fade */
+@keyframes tickerFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  12%, 88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+/* 17. Infinite Marquee Scroll */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 18. Auto Button Light Sheen */
+@keyframes ctaBeam {
+  0%, 65% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
+  80% { opacity: 0.6; }
+  100% { transform: translateX(220%) skewX(-24deg); opacity: 0; }
+}
+
+.frost-flake {
+  position: fixed;
+  top: -5vh;
+  pointer-events: none;
+  z-index: 35;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(251, 191, 36, 0.65) 60%, transparent 100%);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55), 0 0 22px rgba(255, 255, 255, 0.98);
+  animation: frostFall linear infinite;
+}
+
+.sparkle-star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDE68A 45%, #FB923C 100%);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+  animation: sparkleTwinkle ease-in-out infinite;
+}
+
+.shine-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #9A3412 0%, #EA580C 38%, #D97706 62%, #92400E 100%);
+  background-size: 240% 240%;
+  animation: goldShine 4s ease infinite;
+  box-shadow: 0 12px 30px -6px rgba(194, 65, 12, 0.45), 0 4px 14px -2px rgba(245, 158, 11, 0.32);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.shine-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-24deg);
+  pointer-events: none;
+  animation: ctaBeam 4.5s ease-in-out infinite;
+}
+
+.shine-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 20px 42px -6px rgba(194, 65, 12, 0.56), 0 8px 22px -2px rgba(251, 191, 36, 0.45);
+}
+
+.shine-cta:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* White Transparent Glossy-Matte Shiny Glass with Pointer Glare */
+.frost-glass {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 0%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0.68) 100%);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 20px 46px -14px rgba(217, 119, 6, 0.18),
+    0 4px 14px -2px rgba(24, 24, 27, 0.05),
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.75);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, background 280ms ease, border-color 280ms ease;
+}
+
+/* Dynamic pointer-following specular glare */
+.frost-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.72),
+    rgba(251, 191, 36, 0.16) 35%,
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+  z-index: 1;
+}
+
+.frost-glass:hover::before {
+  opacity: 1;
+}
+
+.frost-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frost-glass:hover {
+  transform: translateY(-6px) scale(1.012);
+  border-color: rgba(253, 230, 138, 0.98);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(255, 255, 255, 0.76) 100%);
+  box-shadow:
+    0 28px 58px -12px rgba(234, 88, 12, 0.26),
+    0 10px 26px -2px rgba(251, 191, 36, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.frost-glass:hover::after {
+  animation: glossSweep 0.85s ease forwards;
+}
+
+.frost-glass:hover .icon-pop {
+  transform: scale(1.16) rotate(-6deg);
+}
+
+.icon-pop {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: iconFloat 4.2s ease-in-out infinite;
+}
+
+/* Rotating Conic Gold-Orange Shimmer Ring */
+.gold-ring {
+  background: conic-gradient(
+    from var(--shine-angle),
+    #FBBF24 0deg,
+    #F97316 90deg,
+    #FEF3C7 160deg,
+    #F59E0B 230deg,
+    #EA580C 310deg,
+    #FBBF24 360deg
+  );
+  animation: spinConic 5.5s linear infinite, haloPulse 4s ease-in-out infinite;
+}
+
+.orbit-halo {
+  animation: orbitSpin 22s linear infinite;
+}
+
+.portrait-float {
+  animation: portraitFloat 5.5s ease-in-out infinite;
+}
+
+.status-ping {
+  position: relative;
+}
+
+.status-ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #F97316;
+  animation: statusPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(105deg, #9A3412 0%, #EA580C 24%, #F59E0B 48%, #FBBF24 58%, #EA580C 78%, #9A3412 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 4.2s linear infinite;
+}
+
+.animate-in-up {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ticker {
+  animation: tickerFade 3.2s ease-in-out both;
+}
+
+.orb-a {
+  animation: orbFloatA 11s ease-in-out infinite;
+}
+
+.orb-b {
+  animation: orbFloatB 14s ease-in-out infinite;
+}
+
+.aurora-beam {
+  animation: auroraDrift 16s ease-in-out infinite;
+}
+
+.shiny-grid {
+  background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hero-glow {
+  position: relative;
+  overflow-x: clip;
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 86% 8%, rgba(251, 191, 36, 0.42) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle at 8% 22%, rgba(249, 115, 22, 0.30) 0%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 15%, rgba(254, 240, 138, 0.42) 0%, rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 78% 52%, rgba(253, 186, 116, 0.36) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 18% 76%, rgba(252, 211, 77, 0.38) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 82% 92%, rgba(251, 146, 60, 0.34) 0%, rgba(255, 255, 255, 0) 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frost-flake,
+  .sparkle-star,
+  .shine-cta,
+  .shine-cta::after,
+  .icon-pop,
+  .gold-ring,
+  .orbit-halo,
+  .portrait-float,
+  .status-ping::after,
+  .shimmer-text,
+  .animate-in-up,
+  .animate-ticker,
+  .orb-a,
+  .orb-b,
+  .aurora-beam,
+  .marquee-track {
+    animation: none !important;
+  }
+  .frost-glass:hover::after {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

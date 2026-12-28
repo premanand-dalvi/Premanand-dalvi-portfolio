@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premanand Dalvi — Gen-Z Frosted Gold &amp; Orange Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            'canvas-warm': '#FFFDF7',
+            'surface-gold': '#FFFBEB',
+            'surface-orange': '#FFF7ED',
+            ink: '#18181B',
+            'ink-muted': '#475569',
+            'gold-bright': '#FBBF24',
+            'gold-deep': '#92400E',
+            'orange-bright': '#F97316',
+            'orange-deep': '#9A3412',
+            'border-warm': '#FDE68A',
+          },
+          fontFamily: {
+            headline: ['"Sora"', 'sans-serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* 1. CTA Gold-Orange Gradient Sweep */
+    @keyframes goldShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 2. Freezing Frost Shimmer Particles */
+    @keyframes frostFall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translate3d(24px, 105vh, 0) rotate(180deg); opacity: 0; }
+    }
+
+    /* 3. Glossy Specular Sheen Sweep */
+    @keyframes glossSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      20% { opacity: 0.65; }
+      60% { opacity: 0.35; }
+      100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+    }
+
+    /* 4. Ambient Golden Orb Float */
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(36px, -28px, 0) scale(1.08); }
+    }
+
+    /* 5. Ambient Orange Orb Float */
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-32px, 30px, 0) scale(1.06); }
+    }
+
+    /* 6. Hero Portrait Levitation */
+    @keyframes portraitFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* 7. Golden-Orange Halo Pulse */
+    @keyframes haloPulse {
+      0%, 100% { box-shadow: 0 18px 45px -10px rgba(245, 158, 11, 0.42), 0 0 0 0 rgba(251, 191, 36, 0.25); }
+      50% { box-shadow: 0 24px 55px -8px rgba(249, 115, 22, 0.52), 0 0 0 8px rgba(251, 191, 36, 0); }
+    }
+
+    /* 8. Live Status Radar Ping */
+    @keyframes statusPing {
+      0% { transform: scale(1); opacity: 0.85; }
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* 9. Metallic Golden-Orange Text Shimmer */
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* 10. Smooth Staggered Entrance */
+    @keyframes fadeSlideUp {
+      from { opacity: 0.01; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 11. Subtle Icon Levitate */
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .frost-flake {
+      position: fixed;
+      top: -5vh;
+      pointer-events: none;
+      z-index: 35;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(251, 191, 36, 0.55) 65%, transparent 100%);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.45), 0 0 18px rgba(255, 255, 255, 0.95);
+      animation: frostFall linear infinite;
+    }
+
+    .shine-cta {
+      background: linear-gradient(110deg, #9A3412 0%, #C2410C 48%, #92400E 100%);
+      background-size: 200% 200%;
+      animation: goldShine 4.5s ease infinite;
+      box-shadow: 0 10px 28px -6px rgba(194, 65, 12, 0.42), 0 4px 12px -2px rgba(245, 158, 11, 0.28);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    }
+
+    .shine-cta:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 18px 36px -6px rgba(194, 65, 12, 0.52), 0 6px 18px -2px rgba(245, 158, 11, 0.38);
+    }
+
+    /* White Transparent Glossy-Matte Shiny Glass */
+    .frost-glass {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.62) 100%);
+      backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+      -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 18px 42px -14px rgba(217, 119, 6, 0.16),
+        0 4px 14px -2px rgba(24, 24, 27, 0.05),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.7);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, background 260ms ease;
+    }
+
+    .frost-glass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+      transform: translateX(-160%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .frost-glass:hover {
+      transform: translateY(-5px) scale(1.01);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.52) 55%, rgba(255, 255, 255, 0.72) 100%);
+      box-shadow:
+        0 26px 52px -12px rgba(234, 88, 12, 0.22),
+        0 8px 20px -2px rgba(245, 158, 11, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
+
+    .frost-glass:hover::after {
+      animation: glossSweep 0.9s ease forwards;
+    }
+
+    /* 12. Icon & Arrow Micro-Interactions */
+    .frost-glass:hover .icon-pop {
+      transform: scale(1.12) rotate(-4deg);
+    }
+    .icon-pop {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: iconFloat 4.5s ease-in-out infinite;
+    }
+    .arrow-slide {
+      transition: transform 200ms ease;
+    }
+    a:hover .arrow-slide {
+      transform: translateX(4px);
+    }
+
+    .gold-ring {
+      background: linear-gradient(135deg, #FBBF24 0%, #F97316 50%, #F59E0B 100%);
+      animation: haloPulse 4s ease-in-out infinite;
+    }
+
+    .portrait-float {
+      animation: portraitFloat 5.5s ease-in-out infinite;
+    }
+
+    .status-ping {
+      position: relative;
+    }
+    .status-ping::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #F97316;
+      animation: statusPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .shimmer-text {
+      background: linear-gradient(110deg, #9A3412 0%, #EA580C 35%, #D97706 65%, #9A3412 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 5s ease infinite;
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .orb-a {
+      animation: orbFloatA 12s ease-in-out infinite;
+    }
+    .orb-b {
+      animation: orbFloatB 15s ease-in-out infinite;
+    }
+
+    .hero-glow {
+      position: relative;
+      overflow-x: clip;
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 86% 8%, rgba(251, 191, 36, 0.36) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 10% 24%, rgba(249, 115, 22, 0.24) 0%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(circle at 78% 52%, rgba(253, 186, 116, 0.30) 0%, rgba(255, 255, 255, 0) 40%),
+        radial-gradient(circle at 18% 76%, rgba(252, 211, 77, 0.32) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 82% 92%, rgba(251, 146, 60, 0.26) 0%, rgba(255, 255, 255, 0) 38%);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased selection:bg-gold-bright/30 selection:text-ink">
+  <!-- Freezing Frost Shimmer Layer -->
+  <div id="frost-layer" aria-hidden="true">
+    <span class="frost-flake w-2 h-2 left-[6%]" style="animation-duration: 9s; animation-delay: 0s;"></span>
+    <span class="frost-flake w-1.5 h-1.5 left-[18%]" style="animation-duration: 12s; animation-delay: 2s;"></span>
+    <span class="frost-flake w-2.5 h-2.5 left-[31%]" style="animation-duration: 10s; animation-delay: 1s;"></span>
+    <span class="frost-flake w-1.5 h-1.5 left-[46%]" style="animation-duration: 13s; animation-delay: 3.5s;"></span>
+    <span class="frost-flake w-2 h-2 left-[62%]" style="animation-duration: 9.5s; animation-delay: 0.5s;"></span>
+    <span class="frost-flake w-2.5 h-2.5 left-[77%]" style="animation-duration: 11.5s; animation-delay: 2.5s;"></span>
+    <span class="frost-flake w-1.5 h-1.5 left-[91%]" style="animation-duration: 10.5s; animation-delay: 1.5s;"></span>
+  </div>
+
+  <div class="min-h-screen flex flex-col hero-glow">
+    <!-- Animated Golden-Orange Orbs Behind White Glossy-Matte Glass -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="orb-a absolute -top-20 right-[8%] w-80 h-80 rounded-full bg-amber-300/35 blur-3xl"></div>
+      <div class="orb-b absolute top-[38%] -left-24 w-96 h-96 rounded-full bg-orange-300/30 blur-3xl"></div>
+      <div class="orb-a absolute bottom-[8%] right-[14%] w-80 h-80 rounded-full bg-yellow-300/35 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky White Glossy-Matte Glass Navbar -->
+    <header class="sticky top-0 z-40 bg-white/60 backdrop-blur-2xl border-b border-white/90 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl gold-ring p-[1.5px] shrink-0 flex items-center justify-center">
+            <span class="w-full h-full rounded-lg bg-white flex items-center justify-center font-headline font-extrabold text-sm text-orange-deep">
+              PD
+            </span>
+          </span>
+          <div class="min-w-0">
+            <span class="block font-headline font-extrabold text-base sm:text-lg text-ink tracking-tight truncate">
+              Premanand Dalvi
+            </span>
+            <span class="block font-mono text-[11px] text-gold-deep truncate">
+              @premanand-dalvi
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 font-body text-sm font-semibold text-ink-muted" aria-label="Primary navigation">
+          <a href="#projects" class="hover:text-orange-deep transition-colors">Projects</a>
+          <a href="#skills" class="hover:text-orange-deep transition-colors">Tech Stack</a>
+          <a href="#experience" class="hover:text-orange-deep transition-colors">Experience</a>
+          <a href="#certificates" class="hover:text-orange-deep transition-colors">Certificates</a>
+          <a href="#contact" class="hover:text-orange-deep transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions + Frost Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleFrost()" id="frost-toggle" class="hidden lg:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-gold-deep hover:text-orange-deep font-mono text-xs font-semibold transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-sm">ac_unit</span>
+            <span id="frost-label">Frost On</span>
+          </button>
+
+          <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-orange-deep hover:bg-white/75 font-mono text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-sm">badge</span>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-gold-deep hover:text-orange-deep hover:bg-white/75 font-mono text-xs font-semibold transition-colors">
+            <span class="material-symbols-outlined text-sm">code</span>
+            <span>GitHub</span>
+          </a>
+
+          <a href="mailto:premananddalvi11@gmail.com" class="shine-cta inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white font-headline font-bold text-xs sm:text-sm">
+            <span class="material-symbols-outlined text-sm">bolt</span>
+            <span>Hire Me</span>
+          </a>
+
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-xl bg-white/60 backdrop-blur-md border border-white/80 flex items-center justify-center text-ink">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-xl">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-white/70 bg-white/75 backdrop-blur-2xl px-4 py-4 space-y-2">
+        <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-ink hover:bg-white/60">Projects</a>
+        <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-ink hover:bg-white/60">Tech Stack</a>
+        <a href="#experience" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-ink hover:bg-white/60">Experience</a>
+        <a href="#certificates" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-ink hover:bg-white/60">Certificates</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-ink hover:bg-white/60">Contact</a>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-orange-deep bg-white/70 border border-white/80">
+            <span class="material-symbols-outlined text-sm">badge</span>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-gold-deep bg-white/70 border border-white/80">
+            <span class="material-symbols-outlined text-sm">code</span>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Bento Hero Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-14 lg:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Portrait Card (Clean Unobstructed Framing + White Glossy-Matte Glass Caption Below) -->
+          <div class="lg:col-span-5 lg:order-2 flex justify-center animate-in" style="animation-delay: 120ms;">
+            <div class="w-full max-w-sm gold-ring portrait-float p-1.5 rounded-3xl">
+              <div class="rounded-2xl overflow-hidden bg-white/55 backdrop-blur-2xl">
+                <div class="relative bg-surface-gold">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2UAwpGWY_-Uk64xmCCVbAvvx-gV7r-9Q18Lmr0EjfiZ4_-plo004D2lt65PctdbhD_N978EWew-zHgJjxX22-hlPEEiYz4l6guWt6uuPGbisyQv20bghIkhGa71sCpwXOPvKN39xMy3GTjel4xevedStSmZ8xM2-qeQ2scfM-0YSroh6z88_ttqUfJUz-lsHH4iknDXNZ1x00kEu7A5aVke-rVXawBzlq1qkCjdglzFUXQF305dgRYw" alt="Premanand Sudhakar Dalvi studio portrait" class="w-full h-80 sm:h-96 object-cover object-top" data-stitch-original-src="5d600e6111096f5c===../../uploads/whatsapp-image-2026-12-28-at-1-14-27-pm-7422a8.jpg">
+                </div>
+                <div class="bg-white/75 backdrop-blur-2xl border-t border-white/95 px-4 py-3.5 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-headline font-bold text-sm text-ink">Premanand Dalvi</p>
+                    <p class="font-mono text-[11px] text-orange-deep font-medium">Cloud • DevOps • AWS • MERN</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 border border-white/95 font-mono text-[11px] font-semibold text-gold-deep shrink-0 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-orange-bright status-ping"></span>
+                    Pune, IN
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Copy & White Glossy-Matte Glass Bento Stats -->
+          <div class="lg:col-span-7 lg:order-1 space-y-6 animate-in">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 backdrop-blur-xl border border-white/95 text-gold-deep font-mono text-xs font-semibold shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-orange-bright status-ping"></span>
+              <span id="role-ticker">Immediate Joiner • Cloud &amp; DevOps Engineer</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-headline font-extrabold text-4xl sm:text-5xl lg:text-6xl text-ink tracking-tight leading-tight text-balance">
+                Engineering
+                <span class="shimmer-text">AWS &amp; EKS</span>
+                Systems With Precision.
+              </h1>
+              <p class="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed text-pretty">
+                I’m <strong class="text-ink font-semibold">Premanand Sudhakar Dalvi</strong> — a BCA graduate (8.58 CGPA) &amp; Cloud/DevOps Engineer building automated AWS infrastructure, zero-trust Kubernetes clusters, and real-time MERN apps.
+              </p>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#projects" class="shine-cta inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white font-headline font-bold text-sm sm:text-base">
+                <span>Explore 3 Projects</span>
+                <span class="material-symbols-outlined text-lg">arrow_downward</span>
+              </a>
+
+              <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/95 hover:bg-white/90 text-orange-deep font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-base">badge</span>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/95 hover:bg-white/90 text-ink font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                <span class="material-symbols-outlined text-base text-gold-deep">terminal</span>
+                <span>@premanand-dalvi</span>
+              </a>
+            </div>
+
+            <!-- Frosted Glass Bento Metric Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="frost-glass rounded-2xl p-3.5">
+                <p class="font-mono text-[11px] uppercase text-gold-deep font-semibold">Verified</p>
+                <p class="font-headline font-extrabold text-xl text-ink mt-0.5 tabular-nums">3 Projects</p>
+              </div>
+              <div class="frost-glass rounded-2xl p-3.5">
+                <p class="font-mono text-[11px] uppercase text-orange-deep font-semibold">Cloud Support</p>
+                <p class="font-headline font-extrabold text-xl text-ink mt-0.5 tabular-nums">6 Months</p>
+              </div>
+              <div class="frost-glass rounded-2xl p-3.5">
+                <p class="font-mono text-[11px] uppercase text-gold-deep font-semibold">Docker Image</p>
+                <p class="font-headline font-extrabold text-xl text-ink mt-0.5 tabular-nums">&lt; 25 MB</p>
+              </div>
+              <div class="frost-glass rounded-2xl p-3.5">
+                <p class="font-mono text-[11px] uppercase text-orange-deep font-semibold">BCA 2026</p>
+                <p class="font-headline font-extrabold text-xl text-ink mt-0.5 tabular-nums">8.58 CGPA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Projects (ONLY Real Resume Projects) with Translucent Frosted Glass -->
+      <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/80 font-mono text-xs font-semibold text-orange-deep mb-2">
+              <span class="material-symbols-outlined text-sm">deployed_code</span>
+              VERIFIED PROJECTS • @premanand-dalvi
+            </span>
+            <h2 class="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+              Featured AWS, EKS &amp; MERN Builds
+            </h2>
+            <p class="text-sm sm:text-base text-ink-muted mt-1">
+              Real production-style architectures from my Cloud, DevOps &amp; full-stack engineering work.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button type="button" onclick="filterProjects(&#39;all&#39;, this)" class="px-3.5 py-1.5 rounded-full bg-orange-deep text-white font-mono text-xs font-semibold cursor-pointer transition-colors">All (3)</button>
+            <button type="button" onclick="filterProjects(&#39;aws&#39;, this)" class="px-3.5 py-1.5 rounded-full bg-white/55 backdrop-blur-md border border-white/80 text-ink-muted hover:text-ink font-mono text-xs font-semibold cursor-pointer transition-colors">AWS &amp; EKS</button>
+            <button type="button" onclick="filterProjects(&#39;mern&#39;, this)" class="px-3.5 py-1.5 rounded-full bg-white/55 backdrop-blur-md border border-white/80 text-ink-muted hover:text-ink font-mono text-xs font-semibold cursor-pointer transition-colors">MERN</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- 1. VaultPulse -->
+          <article data-proj-cat="aws" class="frost-glass rounded-3xl overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-video bg-surface-gold overflow-hidden border-b border-white/70">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpWRV1jeCRHu8Ib_hNgJgw0vWrUPnG_200-dV-5KUwY60Yz5Cs_6y24T5Xa9QvjDpX6gJoSYVSmeiUronR94gPJhTC1zD9cIb35gqUGLik0Ipgzv12aPDhF3uwDTfp3oiK1N3kr3lAYEdkCTD_A5EOpAANn5u3Tg3pA49eEJikEtJ1ejvlpalh1kL95EkrJnxUX1K2qgqBc-lZmdW82Jy1UGOXxD4vwAbZ8IjevIiiUr_nMP4QhvV-hlCE5A" alt="VaultPulse AWS EKS architecture thumbnail" class="w-full h-full object-cover" data-stitch-original-src="cd38eea78fb0baab===../../images/thumb_v3_vaultpulse.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 font-mono text-[11px] font-semibold text-gold-deep shadow-sm">
+                AWS EKS • Terraform
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col gap-4">
+              <div>
+                <h3 class="font-headline font-bold text-xl text-ink">VaultPulse</h3>
+                <p class="text-xs font-mono text-orange-deep mt-0.5">PG &amp; Building Operations Platform</p>
+                <p class="text-sm text-ink-muted mt-2 leading-relaxed">
+                  Provisioned VPC, subnets, IAM, and EKS cluster via Terraform &amp; Jenkins with approval gates, SonarQube, Trivy, Helm, Route 53, and stateful PostgreSQL on EBS.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-gold-deep font-medium">Terraform</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-orange-deep font-medium">Amazon EKS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-gold-deep font-medium">Helm &amp; Trivy</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-amber-900/10 flex items-center justify-between">
+                <span class="font-mono text-xs text-ink-muted">Scale-to-Zero Cost Control</span>
+                <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-headline font-bold text-xs text-orange-deep hover:text-gold-deep transition-colors">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. EdgeVault -->
+          <article data-proj-cat="aws" class="frost-glass rounded-3xl overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-video bg-surface-orange overflow-hidden border-b border-white/70">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDT_QKNNP1VpEHNF_1s6iz2MP9_ZE2ROTR8j8QPcO6TE-rtzu88P5_H2kSapPQFYzVMxPGk-8caq5p7poyhEWd4dzi3TIj7RTAjXm_oY3CSG9TqoRTFxpe09lCfELSN_X6UojrDem-NjHkxTrczBFJeZb6u-FG3KdweyTLQaRFEcsMlg_rmGCtBEsq8CDtsRS-cRG_rNuKcpZLk2IBSu5A4T--U6I___7PAmM1n7M6d29JtVPphksNzcKvF" alt="EdgeVault zero-trust file sharing thumbnail" class="w-full h-full object-cover" data-stitch-original-src="bd8804ab0bee502a===../../images/thumb_v3_edgevault.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 font-mono text-[11px] font-semibold text-orange-deep shadow-sm">
+                Zero-Trust • K8s
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col gap-4">
+              <div>
+                <h3 class="font-headline font-bold text-xl text-ink">EdgeVault</h3>
+                <p class="text-xs font-mono text-gold-deep mt-0.5">Temporary File Sharing Platform</p>
+                <p class="text-sm text-ink-muted mt-2 leading-relaxed">
+                  Expiring file sharing on Amazon EKS with Ingress-NGINX, Kubernetes NetworkPolicies, EBS CSI driver, and multi-stage Docker builds shrunk from 600MB+ to &lt;25MB.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-orange-deep font-medium">Docker &lt;25MB</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-gold-deep font-medium">NetworkPolicies</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-orange-deep font-medium">EBS CSI</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-amber-900/10 flex items-center justify-between">
+                <span class="font-mono text-xs text-ink-muted">Zero-Trust Pod Isolation</span>
+                <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-headline font-bold text-xs text-orange-deep hover:text-gold-deep transition-colors">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. CodeFusionX -->
+          <article data-proj-cat="mern" class="frost-glass rounded-3xl overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-video bg-surface-gold overflow-hidden border-b border-white/70">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp7ffuWZNwwptx5ZLAbyCPzPladjBFdLJ-pbRN31v2PgDXHq5LZLj-JcHAgrISfFkCFOOriRVzFOWnjCTTuJgOxun4qVM0YkJ8kKZzbWcwT_L48Qdaus_BeyzQ90Y8TU4ikNDSkx-0ojnsrcc52QOp-CQv4DMQ1E3z7vjfjcxwHXISYcQ3yR1-Lo5PkLzhP0H95Iz19mRlV58FAEqjJDtkb6tbnPTcgQzlZZgoIo5oSyszSocMJbjNXiZBP3Qb" alt="CodeFusionX real-time MERN workspace thumbnail" class="w-full h-full object-cover" data-stitch-original-src="2880c3eb11b5b5d3===../../images/thumb_v3_codefusionx.jpg">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-md border border-white/90 font-mono text-[11px] font-semibold text-gold-deep shadow-sm">
+                MERN • Socket.io
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col gap-4">
+              <div>
+                <h3 class="font-headline font-bold text-xl text-ink">CodeFusionX</h3>
+                <p class="text-xs font-mono text-orange-deep mt-0.5">Real-Time Collaborative IDE (Ligand)</p>
+                <p class="text-sm text-ink-muted mt-2 leading-relaxed">
+                  Built live multi-user coding rooms and instant WebSocket state synchronization using React, Node.js, Express.js, MongoDB, and Socket.io during my Ligand internship.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-gold-deep font-medium">React</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-orange-deep font-medium">Node.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/55 border border-white/80 font-mono text-[11px] text-gold-deep font-medium">Socket.io</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-amber-900/10 flex items-center justify-between">
+                <span class="font-mono text-xs text-ink-muted">Real-Time Sync</span>
+                <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-headline font-bold text-xs text-orange-deep hover:text-gold-deep transition-colors">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70">
+        <div class="mb-8">
+          <h2 class="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+            Cloud &amp; DevOps Stack
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted mt-1">
+            Core infrastructure, container orchestration, CI/CD, and security tooling.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="frost-glass rounded-2xl p-5">
+            <div class="icon-pop w-9 h-9 rounded-xl bg-white/80 border border-white/95 flex items-center justify-center text-gold-deep mb-3 shadow-sm">
+              <span class="material-symbols-outlined text-lg">cloud</span>
+            </div>
+            <h3 class="font-headline font-bold text-base text-ink">AWS Cloud</h3>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
+              EC2, EKS, ECR, VPC, Subnets, IAM, Route 53, S3, EBS gp3, RDS, ELB/ALB, CloudWatch, Cost Control.
+            </p>
+          </div>
+
+          <div class="frost-glass rounded-2xl p-5">
+            <div class="icon-pop w-9 h-9 rounded-xl bg-white/80 border border-white/95 flex items-center justify-center text-orange-deep mb-3 shadow-sm" style="animation-delay: 0.4s;">
+              <span class="material-symbols-outlined text-lg">hub</span>
+            </div>
+            <h3 class="font-headline font-bold text-base text-ink">Docker &amp; Kubernetes</h3>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
+              Multi-stage Dockerfiles, Compose, Deployments, StatefulSets, PVCs, Helm, Ingress-NGINX, NetworkPolicies.
+            </p>
+          </div>
+
+          <div class="frost-glass rounded-2xl p-5">
+            <div class="icon-pop w-9 h-9 rounded-xl bg-white/80 border border-white/95 flex items-center justify-center text-gold-deep mb-3 shadow-sm" style="animation-delay: 0.8s;">
+              <span class="material-symbols-outlined text-lg">rocket_launch</span>
+            </div>
+            <h3 class="font-headline font-bold text-base text-ink">Terraform &amp; Jenkins</h3>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
+              Terraform modules, S3 remote state, state locking, Jenkins declarative pipelines, approval gates, Maven.
+            </p>
+          </div>
+
+          <div class="frost-glass rounded-2xl p-5">
+            <div class="icon-pop w-9 h-9 rounded-xl bg-white/80 border border-white/95 flex items-center justify-center text-orange-deep mb-3 shadow-sm" style="animation-delay: 1.2s;">
+              <span class="material-symbols-outlined text-lg">shield_lock</span>
+            </div>
+            <h3 class="font-headline font-bold text-base text-ink">DevSecOps &amp; Linux</h3>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
+              SonarQube, Trivy, Prometheus, Datadog, Linux admin, Bash, SSH, Nginx, Git/GitHub, MERN stack.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience & Education -->
+      <section id="experience" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70">
+        <div class="mb-8">
+          <h2 class="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+            Experience &amp; Education
+          </h2>
+          <p class="text-sm sm:text-base text-ink-muted mt-1">
+            Hands-on cloud support, DevOps engineering, and full-stack internships.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="frost-glass rounded-2xl p-5">
+            <span class="font-mono text-[11px] font-semibold text-orange-deep">Jun 2026 – Dec 2026</span>
+            <h3 class="font-headline font-bold text-base text-ink mt-1">Cloud Support Intern</h3>
+            <p class="text-xs font-semibold text-gold-deep">Hisan Labs</p>
+            <p class="text-xs sm:text-sm text-ink-muted mt-2 leading-relaxed">
+              Handled cloud support, incident triage, and infrastructure troubleshooting during a 6-month internship.
+            </p>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5">
+            <span class="font-mono text-[11px] font-semibold text-gold-deep">Feb 2026 – Apr 2026</span>
+            <h3 class="font-headline font-bold text-base text-ink mt-1">MERN Stack Intern</h3>
+            <p class="text-xs font-semibold text-orange-deep">Ligand Software Solutions</p>
+            <p class="text-xs sm:text-sm text-ink-muted mt-2 leading-relaxed">
+              Built real-time features for CodeFusionX using MongoDB, Express.js, React, Node.js, and Socket.io.
+            </p>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5">
+            <span class="font-mono text-[11px] font-semibold text-orange-deep">Jun 2026 – Dec 2026</span>
+            <h3 class="font-headline font-bold text-base text-ink mt-1">Cloud &amp; DevOps Training</h3>
+            <p class="text-xs font-semibold text-gold-deep">CloudBlitz, Wakad, Pune</p>
+            <p class="text-xs sm:text-sm text-ink-muted mt-2 leading-relaxed">
+              Practised AWS, Linux, Docker, Kubernetes, Terraform, Jenkins, and debugging broken CI/CD pipelines.
+            </p>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5">
+            <span class="font-mono text-[11px] font-semibold text-gold-deep">BCA 2026 • 8.58 CGPA</span>
+            <h3 class="font-headline font-bold text-base text-ink mt-1">Bachelor of Computer Applications</h3>
+            <p class="text-xs font-semibold text-orange-deep">VSM College, Nipani</p>
+            <p class="text-xs sm:text-sm text-ink-muted mt-2 leading-relaxed">
+              Rani Channamma University, Belagavi. Languages: English, Hindi, Marathi.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Certificates & LinkedIn Credentials -->
+      <section id="certificates" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/80 font-mono text-xs font-semibold text-gold-deep mb-2">
+              <span class="material-symbols-outlined text-sm text-orange-deep">verified</span>
+              VERIFIED CREDENTIALS
+            </span>
+            <h2 class="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+              Certificates &amp; LinkedIn Profile
+            </h2>
+            <p class="text-sm sm:text-base text-ink-muted mt-1">
+              Official certifications, internship completions, and training credentials.
+            </p>
+          </div>
+
+          <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="shine-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-white font-headline font-bold text-xs sm:text-sm shrink-0 self-start md:self-auto">
+            <span class="material-symbols-outlined text-base">badge</span>
+            <span>View LinkedIn Profile</span>
+            <span class="material-symbols-outlined text-base">open_in_new</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="frost-glass rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-white/65 border border-white/90 flex items-center justify-center text-orange-deep">
+                  <span class="material-symbols-outlined text-lg">workspace_premium</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-white/85 font-mono text-[10px] font-semibold text-orange-deep">TRAINING</span>
+              </div>
+              <h3 class="font-headline font-bold text-base text-ink">Cloud &amp; DevOps Engineering</h3>
+              <p class="text-xs font-semibold text-gold-deep mt-0.5">CloudBlitz, Wakad, Pune</p>
+              <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+                AWS, Linux, Docker, Kubernetes, Terraform, Jenkins &amp; CI/CD debugging.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] text-ink-muted pt-2 border-t border-amber-900/10">Jun 2026 – Dec 2026</span>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-white/65 border border-white/90 flex items-center justify-center text-gold-deep">
+                  <span class="material-symbols-outlined text-lg">verified_user</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-white/85 font-mono text-[10px] font-semibold text-gold-deep">INTERNSHIP</span>
+              </div>
+              <h3 class="font-headline font-bold text-base text-ink">Cloud Support Engineer</h3>
+              <p class="text-xs font-semibold text-orange-deep mt-0.5">Hisan Labs</p>
+              <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+                6-month verified internship in cloud operations, monitoring, and incident triage.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] text-ink-muted pt-2 border-t border-amber-900/10">Jun 2026 – Dec 2026</span>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-white/65 border border-white/90 flex items-center justify-center text-orange-deep">
+                  <span class="material-symbols-outlined text-lg">code_blocks</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-white/85 font-mono text-[10px] font-semibold text-orange-deep">INTERNSHIP</span>
+              </div>
+              <h3 class="font-headline font-bold text-base text-ink">MERN Stack Development</h3>
+              <p class="text-xs font-semibold text-gold-deep mt-0.5">Ligand Software Solutions</p>
+              <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+                Certified full-stack engineering internship building CodeFusionX with Socket.io.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] text-ink-muted pt-2 border-t border-amber-900/10">Feb 2026 – Apr 2026</span>
+          </article>
+
+          <article class="frost-glass rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="w-9 h-9 rounded-xl bg-white/65 border border-white/90 flex items-center justify-center text-gold-deep">
+                  <span class="material-symbols-outlined text-lg">military_tech</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/65 border border-white/85 font-mono text-[10px] font-semibold text-gold-deep">CERTIFIED</span>
+              </div>
+              <h3 class="font-headline font-bold text-base text-ink">MS-CIT &amp; DTP Certified</h3>
+              <p class="text-xs font-semibold text-orange-deep mt-0.5">Maharashtra State Board</p>
+              <p class="text-xs text-ink-muted mt-2 leading-relaxed">
+                Official IT literacy (MS-CIT) and Desktop Publishing (DTP) certifications.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] text-ink-muted pt-2 border-t border-amber-900/10">Verified Credential</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact Shine Banner -->
+      <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
+        <div class="gold-ring p-1 rounded-3xl">
+          <div class="rounded-3xl bg-white/55 backdrop-blur-2xl border border-white/80 px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/65 border border-white/85 font-mono text-xs font-semibold text-gold-deep">
+                READY TO DEPLOY
+              </span>
+              <h2 class="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                Let’s build your next cloud system together.
+              </h2>
+              <p class="text-sm sm:text-base text-ink-muted">
+                Pune, Maharashtra • +91 89044 88103 • premananddalvi11@gmail.com
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a href="mailto:premananddalvi11@gmail.com" class="shine-cta inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-white font-headline font-bold text-sm">
+                <span class="material-symbols-outlined text-base">mail</span>
+                <span>Email Premanand</span>
+              </a>
+              <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/65 backdrop-blur-md border border-white/85 text-orange-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white/85 transition-colors">
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/65 backdrop-blur-md border border-white/85 text-gold-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white/85 transition-colors">
+                <span>GitHub @premanand-dalvi</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/75 bg-white/50 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
+        <span class="font-body">© 2026 Premanand Sudhakar Dalvi • Pune, India</span>
+        <div class="flex items-center gap-5 font-mono">
+          <a href="https://github.com/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="hover:text-orange-deep transition-colors">GitHub</a>
+          <a href="https://linkedin.com/in/premanand-dalvi" target="_blank" rel="noopener noreferrer" class="hover:text-orange-deep transition-colors">LinkedIn</a>
+          <a href="mailto:premananddalvi11@gmail.com" class="hover:text-orange-deep transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        icon.textContent = 'close';
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        icon.textContent = 'menu';
+      }
+    }
+
+    function toggleFrost() {
+      const layer = document.getElementById('frost-layer');
+      const label = document.getElementById('frost-label');
+      const isHidden = layer.hasAttribute('hidden');
+      if (isHidden) {
+        layer.removeAttribute('hidden');
+        label.textContent = 'Frost On';
+      } else {
+        layer.setAttribute('hidden', '');
+        label.textContent = 'Frost Off';
+      }
+    }
+
+    function filterProjects(category, btn) {
+      const buttons = document.querySelectorAll('#project-filters button');
+      buttons.forEach((b) => {
+        b.className = 'px-3.5 py-1.5 rounded-full bg-white/55 backdrop-blur-md border border-white/80 text-ink-muted hover:text-ink font-mono text-xs font-semibold cursor-pointer transition-colors';
+      });
+      btn.className = 'px-3.5 py-1.5 rounded-full bg-orange-deep text-white font-mono text-xs font-semibold cursor-pointer transition-colors';
+
+      const cards = document.querySelectorAll('[data-proj-cat]');
+      cards.forEach((card) => {
+        if (category === 'all' || card.getAttribute('data-proj-cat') === category) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    // Animated Role Ticker
+    (function startRoleTicker() {
+      const el = document.getElementById('role-ticker');
+      if (!el) return;
+      const roles = [
+        'Immediate Joiner • Cloud & DevOps Engineer',
+        'AWS • Amazon EKS • Terraform & Jenkins',
+        'Zero-Trust Kubernetes & DevSecOps',
+        'MERN Stack & Real-Time WebSockets'
+      ];
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % roles.length;
+        el.textContent = roles[idx];
+      }, 3200);
+    })();
+
+    // Subtle 3D Magnetic Tilt on Glossy-Matte Glass Cards
+    document.querySelectorAll('.frost-glass').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-5px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+
+
+</body></html>
