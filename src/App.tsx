@@ -149,11 +149,20 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px' }
     );
 
     els.forEach((el) => revealObserver.observe(el));
-    return () => revealObserver.disconnect();
+
+    // Guarantee all sections become visible even if an observer is throttled
+    const safetyTimer = window.setTimeout(() => {
+      els.forEach((el) => el.classList.add('reveal-visible'));
+    }, 400);
+
+    return () => {
+      window.clearTimeout(safetyTimer);
+      revealObserver.disconnect();
+    };
   }, []);
 
   const filteredProjects = useMemo(() => {

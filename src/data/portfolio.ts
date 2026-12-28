@@ -167,8 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     badgeText: 'AWS EKS • Terraform',
     badgeTone: 'gold',
     surfaceTone: 'gold',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDpWRV1jeCRHu8Ib_hNgJgw0vWrUPnG_200-dV-5KUwY60Yz5Cs_6y24T5Xa9QvjDpX6gJoSYVSmeiUronR94gPJhTC1zD9cIb35gqUGLik0Ipgzv12aPDhF3uwDTfp3oiK1N3kr3lAYEdkCTD_A5EOpAANn5u3Tg3pA49eEJikEtJ1ejvlpalh1kL95EkrJnxUX1K2qgqBc-lZmdW82Jy1UGOXxD4vwAbZ8IjevIiiUr_nMP4QhvV-hlCE5A',
+    imageUrl: '/src/assets/images/thumb_vaultpulse_1798470597937.jpg',
     imageAlt: 'VaultPulse AWS EKS architecture thumbnail',
     summary:
       'Provisioned VPC, subnets, IAM, and EKS cluster via Terraform & Jenkins with approval gates, SonarQube, Trivy, Helm, Route 53, and stateful PostgreSQL on EBS.',
@@ -218,8 +217,7 @@ export const PROJECTS: ProjectItem[] = [
     badgeText: 'Zero-Trust • K8s',
     badgeTone: 'orange',
     surfaceTone: 'orange',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDT_QKNNP1VpEHNF_1s6iz2MP9_ZE2ROTR8j8QPcO6TE-rtzu88P5_H2kSapPQFYzVMxPGk-8caq5p7poyhEWd4dzi3TIj7RTAjXm_oY3CSG9TqoRTFxpe09lCfELSN_X6UojrDem-NjHkxTrczBFJeZb6u-FG3KdweyTLQaRFEcsMlg_rmGCtBEsq8CDtsRS-cRG_rNuKcpZLk2IBSu5A4T--U6I___7PAmM1n7M6d29JtVPphksNzcKvF',
+    imageUrl: '/src/assets/images/thumb_edgevault_1798470598363.jpg',
     imageAlt: 'EdgeVault zero-trust file sharing thumbnail',
     summary:
       'Expiring file sharing on Amazon EKS with Ingress-NGINX, Kubernetes NetworkPolicies, EBS CSI driver, and multi-stage Docker builds shrunk from 600MB+ to <25MB.',
@@ -269,8 +267,7 @@ export const PROJECTS: ProjectItem[] = [
     badgeText: 'MERN • Socket.io',
     badgeTone: 'gold',
     surfaceTone: 'gold',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCp7ffuWZNwwptx5ZLAbyCPzPladjBFdLJ-pbRN31v2PgDXHq5LZLj-JcHAgrISfFkCFOOriRVzFOWnjCTTuJgOxun4qVM0YkJ8kKZzbWcwT_L48Qdaus_BeyzQ90Y8TU4ikNDSkx-0ojnsrcc52QOp-CQv4DMQ1E3z7vjfjcxwHXISYcQ3yR1-Lo5PkLzhP0H95Iz19mRlV58FAEqjJDtkb6tbnPTcgQzlZZgoIo5oSyszSocMJbjNXiZBP3Qb',
+    imageUrl: '/src/assets/images/thumb_codefusionx_1798470599056.jpg',
     imageAlt: 'CodeFusionX real-time MERN workspace thumbnail',
     summary:
       'Built live multi-user coding rooms and instant WebSocket state synchronization using React, Node.js, Express.js, MongoDB, and Socket.io during my Ligand internship.',
