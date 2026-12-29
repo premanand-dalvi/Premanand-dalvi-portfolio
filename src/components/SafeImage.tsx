@@ -30,11 +30,11 @@ export function SafeImage({
         >
           <div
             aria-hidden="true"
-            className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-amber-300/35 blur-2xl"
+            className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(252,211,77,0.45)_0%,transparent_70%)]"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-orange-300/35 blur-2xl"
+            className="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(253,186,116,0.45)_0%,transparent_70%)]"
           />
           <div className="relative gold-ring p-[3px] rounded-full mb-5 shadow-lg">
             <div className="w-28 h-28 rounded-full bg-white/95 flex items-center justify-center">
@@ -76,6 +76,9 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      loading={variant === 'portrait' ? 'eager' : 'lazy'}
+      fetchPriority={variant === 'portrait' ? 'high' : 'auto'}
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />

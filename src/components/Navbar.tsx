@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BadgeCheck,
   Code2,
@@ -31,29 +31,39 @@ export function Navbar({
   onOpenContact,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
+  // Update scroll progress bar directly via DOM ref (zero React re-renders on scroll)
   useEffect(() => {
+    let rafId = 0;
+
     const updateProgress = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - window.innerHeight;
-      if (total <= 0) {
-        setScrollProgress(0);
-        return;
+      const bar = progressBarRef.current;
+      if (bar) {
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - window.innerHeight;
+        const ratio = total <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / total));
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+      rafId = 0;
     };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+    };
+
     updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/60 backdrop-blur-2xl border-b border-white/90 shadow-sm">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-white/95 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand Mark */}
         <a
@@ -107,7 +117,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleFrost}
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-gold-deep hover:text-orange-deep font-mono text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-bright"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 border border-white/90 text-gold-deep hover:text-orange-deep font-mono text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-bright"
             aria-pressed={frostEnabled}
           >
             <Snowflake className={`w-3.5 h-3.5 ${frostEnabled ? 'text-orange-bright' : ''}`} />
@@ -118,7 +128,7 @@ export function Navbar({
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-orange-deep hover:bg-white/75 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 border border-white/90 text-orange-deep hover:bg-white font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <BadgeCheck className="w-3.5 h-3.5" />
             <span>LinkedIn</span>
@@ -128,7 +138,7 @@ export function Navbar({
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 text-gold-deep hover:text-orange-deep hover:bg-white/75 font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 border border-white/90 text-gold-deep hover:text-orange-deep hover:bg-white font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>GitHub</span>
@@ -148,7 +158,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="md:hidden w-9 h-9 rounded-xl bg-white/60 backdrop-blur-md border border-white/80 flex items-center justify-center text-ink cursor-pointer"
+            className="md:hidden w-9 h-9 rounded-xl bg-white/80 border border-white/90 flex items-center justify-center text-ink cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -158,14 +168,15 @@ export function Navbar({
       {/* Live Gold-Orange Scroll Progress Ribbon */}
       <div aria-hidden="true" className="h-[2.5px] w-full bg-transparent overflow-hidden">
         <div
-          className="h-full origin-left bg-gradient-to-r from-amber-300 via-orange-500 to-amber-500 shadow-[0_0_10px_rgba(249,115,22,0.7)] transition-transform duration-100 ease-out"
-          style={{ transform: `scaleX(${scrollProgress})` }}
+          ref={progressBarRef}
+          className="h-full origin-left bg-gradient-to-r from-amber-300 via-orange-500 to-amber-500 will-change-transform"
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/70 bg-white/85 backdrop-blur-2xl px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-white/80 bg-white/95 px-4 py-4 space-y-2">
           {NAV_LINKS.map((link) => (
             <a
               key={link.id}
@@ -174,7 +185,7 @@ export function Navbar({
               className={`block px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                 activeSection === link.id
                   ? 'bg-surface-orange text-orange-deep'
-                  : 'text-ink hover:bg-white/70'
+                  : 'text-ink hover:bg-surface-gold'
               }`}
             >
               {link.label}
@@ -183,7 +194,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleFrost}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-gold-deep bg-white/70 border border-white/80 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-gold-deep bg-surface-gold/80 border border-amber-200/80 cursor-pointer"
           >
             <Snowflake className="w-3.5 h-3.5" />
             <span>{frostEnabled ? 'Frost Shimmer: On' : 'Frost Shimmer: Off'}</span>
@@ -193,7 +204,7 @@ export function Navbar({
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-orange-deep bg-white/70 border border-white/80"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-orange-deep bg-surface-orange/80 border border-orange-200/80"
             >
               <BadgeCheck className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
@@ -202,7 +213,7 @@ export function Navbar({
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-gold-deep bg-white/70 border border-white/80"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-semibold text-gold-deep bg-surface-gold/80 border border-amber-200/80"
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>GitHub</span>

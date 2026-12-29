@@ -15,33 +15,32 @@ export function ShinyBackdrop({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     const el = glowRef.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
 
     let rafId = 0;
-    let targetX = window.innerWidth * 0.5;
-    let targetY = window.innerHeight * 0.25;
-    let curX = targetX;
-    let curY = targetY;
+    let latestX = 0;
+    let latestY = 0;
 
+    // On-demand rAF only when pointer moves — zero idle CPU/GPU cost
     const handleMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      targetX = e.clientX;
-      targetY = e.clientY;
-    };
-
-    const tick = () => {
-      curX += (targetX - curX) * 0.08;
-      curY += (targetY - curY) * 0.08;
-      el.style.transform = `translate3d(${(curX - 240).toFixed(1)}px, ${(curY - 240).toFixed(1)}px, 0)`;
-      rafId = window.requestAnimationFrame(tick);
+      latestX = e.clientX;
+      latestY = e.clientY;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        el.style.transform = `translate3d(${latestX - 240}px, ${latestY - 240}px, 0)`;
+        rafId = 0;
+      });
     };
 
     window.addEventListener('pointermove', handleMove, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
-
     return () => {
       window.removeEventListener('pointermove', handleMove);
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -50,29 +49,32 @@ export function ShinyBackdrop({ enabled }: { enabled: boolean }) {
       {/* Subtle Masked Golden Dot Grid */}
       <div className="shiny-grid absolute inset-0" />
 
-      {/* Diagonal Aurora Light Beams */}
-      <div className="aurora-beam absolute -top-[20%] left-[12%] w-[60vw] h-[55vh] rounded-full bg-gradient-to-r from-amber-200/45 via-orange-200/35 to-yellow-100/40 blur-3xl" />
+      {/* Dual GPU-Friendly Pure Radial Aurora Layers (full glow look, zero blur convolution stall) */}
       <div
-        className="aurora-beam absolute top-[35%] -right-[10%] w-[55vw] h-[50vh] rounded-full bg-gradient-to-l from-orange-300/35 via-amber-200/35 to-transparent blur-3xl"
-        style={{ animationDelay: '-6s' }}
+        className="aurora-layer absolute -inset-[12%]"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 46% 36% at 84% 12%, rgba(251, 191, 36, 0.36) 0%, rgba(251, 191, 36, 0) 70%), radial-gradient(ellipse 44% 38% at 10% 34%, rgba(249, 115, 22, 0.28) 0%, rgba(249, 115, 22, 0) 70%), radial-gradient(ellipse 48% 36% at 82% 84%, rgba(253, 224, 71, 0.34) 0%, rgba(253, 224, 71, 0) 70%)',
+        }}
+      />
+      <div
+        className="aurora-layer absolute -inset-[12%]"
+        style={{
+          animationDelay: '-9s',
+          animationDuration: '22s',
+          backgroundImage:
+            'radial-gradient(ellipse 42% 32% at 48% 18%, rgba(254, 240, 138, 0.34) 0%, rgba(254, 240, 138, 0) 72%), radial-gradient(ellipse 38% 34% at 24% 78%, rgba(251, 146, 60, 0.26) 0%, rgba(251, 146, 60, 0) 70%), radial-gradient(ellipse 40% 32% at 76% 52%, rgba(253, 186, 116, 0.28) 0%, rgba(253, 186, 116, 0) 72%)',
+        }}
       />
 
-      {/* Animated Golden-Orange Orbs */}
-      <div className="orb-a absolute -top-24 right-[8%] w-96 h-96 rounded-full bg-amber-300/40 blur-3xl" />
-      <div className="orb-b absolute top-[38%] -left-24 w-[28rem] h-[28rem] rounded-full bg-orange-300/35 blur-3xl" />
-      <div className="orb-a absolute bottom-[6%] right-[14%] w-96 h-96 rounded-full bg-yellow-300/40 blur-3xl" />
-      <div
-        className="orb-b absolute bottom-[22%] left-[22%] w-72 h-72 rounded-full bg-amber-200/35 blur-3xl"
-        style={{ animationDelay: '-4s' }}
-      />
-
-      {/* Cursor-Tracking Luminous Spotlight */}
+      {/* Cursor-Tracking Luminous Spotlight (desktop pointer only) */}
       <div
         ref={glowRef}
-        className="hidden md:block absolute top-0 left-0 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.22)_0%,rgba(249,115,22,0.12)_35%,transparent_70%)] will-change-transform"
+        className="hidden md:block absolute top-0 left-0 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.22)_0%,rgba(249,115,22,0.12)_35%,transparent_70%)] transition-transform duration-150 ease-out"
+        style={{ transform: 'translate3d(-999px, -999px, 0)' }}
       />
 
-      {/* Floating Diamond Sparkle Glints */}
+      {/* All 6 Twinkling Diamond Sparkle Glints */}
       {enabled &&
         SPARKLES.map((s, idx) => (
           <span

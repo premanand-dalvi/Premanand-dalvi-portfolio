@@ -135,36 +135,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll-reveal entrance for below-the-fold sections
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    if (els.length === 0) return;
-
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px' }
-    );
-
-    els.forEach((el) => revealObserver.observe(el));
-
-    // Guarantee all sections become visible even if an observer is throttled
-    const safetyTimer = window.setTimeout(() => {
-      els.forEach((el) => el.classList.add('reveal-visible'));
-    }, 400);
-
-    return () => {
-      window.clearTimeout(safetyTimer);
-      revealObserver.disconnect();
-    };
-  }, []);
-
   const filteredProjects = useMemo(() => {
     if (projectFilter === 'all') return PROJECTS;
     return PROJECTS.filter((p) => p.category === projectFilter);
@@ -212,7 +182,7 @@ export default function App() {
                   className="orbit-halo pointer-events-none hidden sm:block absolute -inset-4 rounded-[2.2rem] border border-dashed border-amber-400/45"
                 />
                 <div className="relative gold-ring portrait-float p-1.5 rounded-3xl">
-                  <div className="rounded-[20px] overflow-hidden bg-white/55 backdrop-blur-2xl">
+                  <div className="rounded-[20px] overflow-hidden bg-white/90">
                     <div className="relative bg-surface-gold">
                       <SafeImage
                         src={PROFILE.portraitUrl}
@@ -223,7 +193,7 @@ export default function App() {
                         className="w-full h-80 sm:h-96 object-cover object-top"
                       />
                     </div>
-                    <div className="bg-white/80 backdrop-blur-2xl border-t border-white/95 px-4 py-3.5 flex items-center justify-between gap-2">
+                    <div className="bg-white/95 border-t border-white px-4 py-3.5 flex items-center justify-between gap-2">
                       <div>
                         <p className="font-headline font-bold text-sm text-ink">
                           {PROFILE.shortName}
@@ -244,7 +214,7 @@ export default function App() {
 
             {/* Hero Copy & Bento Stats */}
             <div className="lg:col-span-7 lg:order-1 space-y-6 animate-in-up">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 backdrop-blur-xl border border-white/95 text-gold-deep font-mono text-xs font-semibold shadow-sm max-w-full">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-white/95 text-gold-deep font-mono text-xs font-semibold shadow-sm max-w-full">
                 <span className="w-2 h-2 rounded-full bg-orange-bright status-ping shrink-0" />
                 <span key={roleIndex} className="animate-ticker truncate">
                   {PROFILE.roleTicker[roleIndex]}
@@ -278,7 +248,7 @@ export default function App() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/75 backdrop-blur-xl border border-white/95 hover:bg-white/95 text-orange-deep font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/90 border border-white/95 hover:bg-white text-orange-deep font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
                 >
                   <BadgeCheck className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -288,7 +258,7 @@ export default function App() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/75 backdrop-blur-xl border border-white/95 hover:bg-white/95 text-ink font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/90 border border-white/95 hover:bg-white text-ink font-mono text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
                 >
                   <Terminal className="w-4 h-4 text-gold-deep" />
                   <span>{PROFILE.handle}</span>
@@ -324,11 +294,11 @@ export default function App() {
         {/* Featured Projects (Balanced 2x2 Grid for 4 Projects) */}
         <section
           id="projects"
-          className="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 scroll-mt-16"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 scroll-mt-16"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/65 backdrop-blur-md border border-white/85 font-mono text-xs font-semibold text-orange-deep mb-2 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-white/95 font-mono text-xs font-semibold text-orange-deep mb-2 shadow-sm">
                 <Box className="w-3.5 h-3.5" />
                 VERIFIED PROJECTS • {PROFILE.handle}
               </span>
@@ -360,7 +330,7 @@ export default function App() {
                     className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-semibold cursor-pointer transition-all duration-200 whitespace-nowrap shrink-0 ${
                       active
                         ? 'shine-cta text-white shadow-sm'
-                        : 'bg-white/60 backdrop-blur-md border border-white/85 text-ink-muted hover:text-ink hover:bg-white/85'
+                        : 'bg-white/85 border border-white/95 text-ink-muted hover:text-ink hover:bg-white'
                     }`}
                   >
                     {tab.label}
@@ -396,7 +366,7 @@ export default function App() {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <span
-                    className={`absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white/95 font-mono text-[11px] font-semibold shadow-sm ${
+                    className={`absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-white/95 font-mono text-[11px] font-semibold shadow-sm ${
                       project.badgeTone === 'gold' ? 'text-gold-deep' : 'text-orange-deep'
                     }`}
                   >
@@ -465,7 +435,7 @@ export default function App() {
         {/* Technical Skills */}
         <section
           id="skills"
-          className="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
         >
           <div className="mb-8">
             <h2 className="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
@@ -544,7 +514,7 @@ export default function App() {
         {/* Experience & Education */}
         <section
           id="experience"
-          className="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
         >
           <div className="mb-8">
             <h2 className="font-headline font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
@@ -627,11 +597,11 @@ export default function App() {
         {/* Certificates & LinkedIn Credentials */}
         <section
           id="certificates"
-          className="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-white/70 scroll-mt-16"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/65 backdrop-blur-md border border-white/85 font-mono text-xs font-semibold text-gold-deep mb-2 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-white/95 font-mono text-xs font-semibold text-gold-deep mb-2 shadow-sm">
                 <ShieldCheck className="w-3.5 h-3.5 text-orange-deep" />
                 VERIFIED CREDENTIALS
               </span>
@@ -704,10 +674,10 @@ export default function App() {
         {/* Contact Shine Banner */}
         <section
           id="contact"
-          className="reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 scroll-mt-16"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 scroll-mt-16"
         >
           <div className="gold-ring p-1 rounded-3xl">
-            <div className="rounded-[22px] bg-white/65 backdrop-blur-2xl border border-white/90 px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="rounded-[22px] bg-white/90 border border-white/95 px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 border border-white/90 font-mono text-xs font-semibold text-gold-deep shadow-sm">
                   READY TO DEPLOY
@@ -731,7 +701,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 text-ink font-mono text-xs sm:text-sm font-semibold hover:bg-white/95 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/90 border border-amber-200/80 text-ink font-mono text-xs sm:text-sm font-semibold hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {copiedEmail ? (
                     <>
@@ -749,7 +719,7 @@ export default function App() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 text-orange-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white/95 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/90 border border-amber-200/80 text-orange-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white transition-colors whitespace-nowrap"
                 >
                   <span>LinkedIn</span>
                 </a>
@@ -757,7 +727,7 @@ export default function App() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/75 backdrop-blur-md border border-white/90 text-gold-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white/95 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/90 border border-amber-200/80 text-gold-deep font-mono text-xs sm:text-sm font-semibold hover:bg-white transition-colors whitespace-nowrap"
                 >
                   <span>GitHub {PROFILE.handle}</span>
                 </a>
@@ -768,7 +738,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/75 bg-white/55 backdrop-blur-xl">
+      <footer className="relative z-10 border-t border-white/80 bg-white/85">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-muted">
           <span className="font-body">© 2026 {PROFILE.fullName} • Pune, India</span>
           <div className="flex items-center gap-5 font-mono">

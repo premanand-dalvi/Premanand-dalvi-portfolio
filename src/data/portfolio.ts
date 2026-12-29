@@ -64,7 +64,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/premanand-dalvi-4ab3a2357',
   githubUrl: 'https://github.com/premanand-dalvi',
   portraitUrl:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB2UAwpGWY_-Uk64xmCCVbAvvx-gV7r-9Q18Lmr0EjfiZ4_-plo004D2lt65PctdbhD_N978EWew-zHgJjxX22-hlPEEiYz4l6guWt6uuPGbisyQv20bghIkhGa71sCpwXOPvKN39xMy3GTjel4xevedStSmZ8xM2-qeQ2scfM-0YSroh6z88_ttqUfJUz-lsHH4iknDXNZ1x00kEu7A5aVke-rVXawBzlq1qkCjdglzFUXQF305dgRYw',
+    '/assets/aistudio/WhatsApp_Image_2026-12-28_at_1.14.27_PM_f3d07439.jpeg',
   portraitAlt: 'Premanand Sudhakar Dalvi studio portrait',
   roleTicker: [
     'Immediate Joiner • Cloud & DevOps Engineer',

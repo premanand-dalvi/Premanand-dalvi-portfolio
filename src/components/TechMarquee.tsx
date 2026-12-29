@@ -5,7 +5,7 @@ export function TechMarquee() {
 
   return (
     <div
-      className="marquee-shell relative w-full overflow-hidden border-y border-white/85 bg-white/45 backdrop-blur-xl py-3.5 select-none"
+      className="marquee-shell relative w-full overflow-hidden border-y border-white/90 bg-white/80 py-3.5 select-none"
       aria-label="Core technologies marquee"
     >
       <div
